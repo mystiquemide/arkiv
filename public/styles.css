@@ -229,3 +229,11 @@ a { color: inherit }
   .limit-list { grid-template-columns: 1fr }
   .footer-links { flex-direction: column; gap: 14px }
 }
+
+/* App pages */
+.app-tag { padding: 3px 10px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); font: 500 13px/1.4 var(--mono); color: var(--verified) }
+.net { display: inline-flex; align-items: center; gap: 8px; font: 400 13px var(--mono); color: var(--muted) }
+.net-chip { padding: 3px 8px; border-radius: 4px; background: var(--verified); color: var(--canvas); font-weight: 500 }
+.app-nav .nav-links { margin-left: auto }
+.checker-app { display: block; border-top: 0; padding-top: 64px }
+@media (max-width: 50rem) { .net { margin-left: auto } .net { font-size: 0; gap: 0 } .net-chip { font-size: 12px } }

@@ -1,0 +1,17 @@
+:root { --canvas: #1a1a2e; --surface: #23233e; --line: #34345a; --text: #d5d5e7; --muted: rgba(213, 213, 231, 0.7); --brand: #c792ea; --action: #82aaff; --danger: #ff6b81; --mono: "IBM Plex Mono", ui-monospace, monospace; --sans: "Rubik", ui-sans-serif, system-ui, sans-serif }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--canvas); color: var(--text); font: 400 16px/1.7 var(--sans) }
+.wrap { max-width: 1152px; margin: 0 auto; padding: 0 16px }
+.bar { border-bottom: 1px solid var(--line) }
+.bar .wrap { display: flex; align-items: center; gap: 16px; height: 64px }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--mono); color: var(--text); text-decoration: none }
+.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--brand); color: var(--canvas); font-size: 15px }
+.tag { padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; font: 500 12px/1.4 var(--mono); color: var(--muted) }
+.btn { display: inline-flex; align-items: center; margin-left: auto; padding: 10px 16px; border-radius: 6px; background: var(--action); color: var(--canvas); font: 500 15px/1.2 var(--sans); text-decoration: none }
+.btn:hover { filter: brightness(1.08) }
+main { padding: 80px 0 }
+h1 { margin: 0; font: 600 44px/1.1 var(--mono); letter-spacing: -1px }
+.status { margin: 28px 0 0; max-width: 34ch; padding: 18px 20px; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 8px; background: var(--surface); font-size: 20px }
+.note { margin: 28px 0 0; max-width: 62ch; color: var(--muted) }
+.note code { font-family: var(--mono); color: var(--text) }
+@media (max-width: 50rem) { .tag { display: none } h1 { font-size: 32px } main { padding: 56px 0 } }

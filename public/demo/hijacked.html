@@ -1,5 +1,27 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo Swap</title></head>
-<body style="font-family:system-ui;padding:24px"><h1>Demo Swap</h1><p id="status"></p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Swap</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=Rubik:wght@400;500&display=swap">
+<link rel="stylesheet" href="/demo/demo.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/demo/"><span class="brand-mark" aria-hidden="true">S</span>Demo Swap</a>
+    <span class="tag">Test target for FrontPin</span>
+    <a class="btn" id="verify" href="/check">Check this page</a>
+  </div>
+</header>
+<main class="wrap">
+  <h1>Demo Swap</h1>
+  <p class="status" id="status"></p>
+  <p class="note">This copy loads one extra script, <code>/demo/approve.js</code>, the way a hijacked DNS record or poisoned CDN would. It only rewrites the status line, but a real one would ask for your approvals.</p>
+</main>
 <script src="/demo/app.js"></script>
-<script src="/demo/approve.js"></script></body></html>
+<script src="/demo/approve.js"></script>
+<script>document.getElementById("verify").href = "/check?check=" + encodeURIComponent(location.href)</script>
+</body>
+</html>
