@@ -115,6 +115,40 @@
     </ol>
   </div>
 </section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Three commands. One key you keep safe.</h2>
+    <p class="muted how-lede">FrontPin trusts the maintainer's key and nothing else. An attacker who takes your domain or your hosting can change the site, but can't write an entity owned by your key.</p>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num s-verified">01</span>
+        <div class="step-body">
+          <h3>Pin the release</h3>
+          <p>When you ship, FrontPin loads your site, hashes every script, module preload and inline script it serves, and writes one pin to Arkiv. The pin is owned by your key and lasts 30 days unless you renew it.</p>
+          <button class="cmd" type="button" data-copy="npm run pin -- https://app.example.org v1.4.0"><code>$ npm run pin -- https://app.example.org v1.4.0</code><span class="install-hint">Copy</span></button>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num s-unpinned">02</span>
+        <div class="step-body">
+          <h3>Anyone checks</h3>
+          <p>A wallet, a signer or a curious user runs the check. FrontPin hashes what the site serves right now and compares it to the newest pin your key owns. A changed or extra script shows up by name.</p>
+          <button class="cmd" type="button" data-copy="npm run check -- app.example.org 0xYourMaintainerKey"><code>$ npm run check -- app.example.org 0xYourMaintainerKey</code><span class="install-hint">Copy</span></button>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num s-mismatch">03</span>
+        <div class="step-body">
+          <h3>Raise a beacon if it goes wrong</h3>
+          <p>Lost your DNS, your host or your X account? Your key still works. One command marks the domain compromised everywhere FrontPin is checked and points people to a safe mirror.</p>
+          <button class="cmd" type="button" data-copy="npm run beacon -- app.example.org compromised https://app.example.eth.limo"><code>$ npm run beacon -- app.example.org compromised https://app.example.eth.limo</code><span class="install-hint">Copy</span></button>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
 <script>
   const MAINTAINER = "0xB43dd9770030509163bDC96bAC88e144309ADf9c"
   const $ = (id) => document.getElementById(id)
