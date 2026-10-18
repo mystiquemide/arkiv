@@ -1,18 +1,19 @@
 {
-  "name": "arkiv",
+  "name": "frontpin",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Maintainer-signed frontend pins and compromise beacons on Arkiv",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node --env-file-if-exists=.env server.js",
+    "pin": "node --env-file-if-exists=.env scripts/pin.js",
+    "beacon": "node --env-file-if-exists=.env scripts/beacon.js",
+    "check": "node scripts/check.js",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mystiquemide/arkiv.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/mystiquemide/arkiv/issues"
   },
@@ -20,5 +21,6 @@
   "dependencies": {
     "@arkiv-network/sdk": "^0.8.1",
     "viem": "^2.57.7"
-  }
+  },
+  "type": "module"
 }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrontPin</title>
+<meta name="description" content="Check that a dApp serves the exact scripts its maintainer pinned on Arkiv.">
+<style>
+  :root { --bg:#0b0d10; --panel:#13161b; --line:#232832; --text:#e6e9ee; --muted:#8a93a3; --ok:#3ecf8e; --bad:#ff5c5c; --warn:#f5b84b; --accent:#7aa2ff; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 64px }
+  h1 { font-size:28px; margin:0 0 6px; letter-spacing:-.01em }
+  .lede { color:var(--muted); margin:0 0 32px }
+  form { display:grid; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px }
+  label { font-size:13px; color:var(--muted); display:grid; gap:6px }
+  input { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:10px 12px; font:inherit; width:100% }
+  input:focus { outline:2px solid var(--accent); outline-offset:-1px }
+  button { background:var(--accent); color:#0b0d10; border:0; border-radius:6px; padding:11px; font:600 15px inherit; cursor:pointer }
+  button:disabled { opacity:.6; cursor:wait }
+  .examples { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px }
+  .examples button { background:transparent; color:var(--muted); border:1px solid var(--line); font-weight:500; font-size:13px; padding:6px 10px }
+  #out { margin-top:24px }
+  .card { border:1px solid var(--line); border-left-width:4px; border-radius:10px; padding:18px; background:var(--panel) }
+  .VERIFIED { border-left-color:var(--ok) } .MISMATCH,.COMPROMISED { border-left-color:var(--bad) } .UNPINNED { border-left-color:var(--warn) }
+  .verdict { font-size:22px; font-weight:700; margin:0 0 4px }
+  .VERIFIED .verdict { color:var(--ok) } .MISMATCH .verdict,.COMPROMISED .verdict { color:var(--bad) } .UNPINNED .verdict { color:var(--warn) }
+  dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 14px; margin:14px 0 0; font-size:13px }
+  dt { color:var(--muted) } dd { margin:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; word-break:break-all }
+  ul { margin:10px 0 0; padding-left:18px; font-family:ui-monospace,monospace; font-size:13px }
+  a { color:var(--accent) }
+  section.how { margin-top:40px; color:var(--muted); font-size:14px }
+  section.how h2 { color:var(--text); font-size:16px; margin:0 0 8px }
+  .err { color:var(--bad) }
+</style>
+</head>
+<body>
+<main>
+  <h1>FrontPin</h1>
+  <p class="lede">DNS hijacks and poisoned CDNs drain users while the contracts stay untouched. FrontPin checks that a dApp serves exactly the scripts its maintainer pinned on Arkiv, and shows any compromise beacon the maintainer has raised.</p>
+
+  <form id="f">
+    <label>Site URL or domain<input id="url" required placeholder="https://app.example.org"></label>
+    <label>Maintainer address<input id="maintainer" required placeholder="0x..." spellcheck="false"></label>
+    <button id="go">Check frontend</button>
+    <div class="examples" id="examples"></div>
+  </form>
+
+  <div id="out" aria-live="polite"></div>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <p>The maintainer's key writes a pin entity to Arkiv with the SHA-256 of every script the site loads. The checker fetches the live site, hashes what it actually serves and compares it to the newest pin owned by that key. An attacker who owns your DNS or hosting can change the site, but can't write an entity owned by your key. Pins expire after 30 days unless renewed, so abandoned frontends stop reading as verified.</p>
+  </section>
+</main>
+<script>
+  const MAINTAINER = "0xB43dd9770030509163bDC96bAC88e144309ADf9c"
+  const here = location.origin
+  const examples = [
+    ["Authentic demo", `${here}/demo/`],
+    ["Hijacked demo", `${here}/demo/hijacked.html`],
+  ]
+  const $ = (id) => document.getElementById(id)
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+  for (const [label, url] of examples) {
+    const b = document.createElement("button")
+    b.type = "button"; b.textContent = label
+    b.onclick = () => { $("url").value = url; $("maintainer").value = MAINTAINER; $("f").requestSubmit() }
+    $("examples").append(b)
+  }
+
+  $("f").onsubmit = async (e) => {
+    e.preventDefault()
+    $("go").disabled = true; $("go").textContent = "Checking..."
+    $("out").innerHTML = ""
+    try {
+      const q = new URLSearchParams({ url: $("url").value, maintainer: $("maintainer").value })
+      const r = await (await fetch(`/api/check?${q}`)).json()
+      if (r.error) throw new Error(r.error)
+      $("out").innerHTML = render(r)
+    } catch (err) {
+      $("out").innerHTML = `<p class="err">${esc(err.message)}</p>`
+    } finally {
+      $("go").disabled = false; $("go").textContent = "Check frontend"
+    }
+  }
+
+  function render(r) {
+    const rows = [["Domain", r.domain], ["Maintainer", r.maintainer], ["Live root", r.liveRoot], ["Scripts served", r.liveAssets]]
+    if (r.pin) rows.push(["Pinned root", r.pin.root], ["Pin version", r.pin.version], ["Pin expires at block", r.pin.expiresAtBlock])
+    const link = (e) => e ? `<p><a href="${esc(e.explorer)}" target="_blank" rel="noopener">View entity on the Arkiv explorer</a></p>` : ""
+    const changes = r.changes?.length ? `<ul>${r.changes.map((c) => `<li>${esc(c.change)}: ${esc(c.id)}</li>`).join("")}</ul>` : ""
+    const safe = r.safeUrl ? `<p>Maintainer's safe URL: <a href="${esc(r.safeUrl)}" rel="noopener">${esc(r.safeUrl)}</a></p>` : ""
+    return `<div class="card ${esc(r.verdict)}"><p class="verdict">${esc(r.verdict)}</p><p>${esc(r.reason)}</p>${safe}${changes}
+      <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${link(r.pin || r.beacon)}</div>`
+  }
+</script>
+</body>
+</html>
