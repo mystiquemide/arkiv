@@ -33,7 +33,8 @@ a { color: inherit }
 .nav { position: sticky; top: 0; z-index: 10; background: var(--canvas); border-bottom: 1px solid var(--line) }
 .nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px }
 .logo { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--mono); text-decoration: none; letter-spacing: -0.5px }
-.logo-mark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--verified); color: var(--canvas); font-size: 14px; transform: rotate(-6deg) }
+.logo-mark { flex: none; transition: transform .3s ease }
+.logo:hover .logo-mark { transform: rotate(-12deg) }
 .nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 15px }
 .nav-links a { text-decoration: none; color: var(--muted) }
 .nav-links a:hover { color: var(--text) }
