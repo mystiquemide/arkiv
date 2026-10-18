@@ -14,8 +14,6 @@
   /* Legacy checker styles, replaced in the checker step. */
   main { --bg:#1a1a2e; --panel:#23233e; --ok:#7fdbca; --bad:#ff6b81; --warn:#ecc48d; --accent:#82aaff }
   main { max-width:760px; margin:0 auto; padding:48px 16px 64px }
-  h1 { font-size:28px; margin:0 0 6px; letter-spacing:-.01em }
-  .lede { color:var(--muted); margin:0 0 32px }
   form { display:grid; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px }
   label { font-size:13px; color:var(--muted); display:grid; gap:6px }
   input { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:10px 12px; font:inherit; width:100% }
@@ -50,9 +48,38 @@
     <a class="btn btn-primary" href="#check">Check a site</a>
   </div>
 </header>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Live on Arkiv Tiramisu</p>
+      <h1>Is this the site they shipped?</h1>
+      <p class="lede">DNS hijacks drain wallets while the contracts stay safe. FrontPin checks every script a dApp serves against the pin its maintainer signed on Arkiv.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#check">Check a site</a>
+        <a class="btn btn-secondary" href="https://github.com/mystiquemide/arkiv" rel="noopener">View on GitHub</a>
+      </div>
+      <button class="install" type="button" data-copy="npm run check -- app.example.org 0xMaintainerAddress">
+        <span class="install-prompt" aria-hidden="true">&gt;</span>
+        <code>npm run check -- &lt;site&gt; &lt;0x&gt;</code>
+        <span class="install-hint">Copy</span>
+      </button>
+    </div>
+    <figure class="term" aria-label="Real FrontPin check output">
+      <div class="term-bar"><span></span><span></span><span></span><b>frontpin check</b></div>
+<pre><span class="t-dim">$</span> npm run check -- <span class="t-str">aerodrome.finance</span> <span class="t-str">0xB43d...Df9c</span>
+{
+  <span class="t-key">"domain"</span>: <span class="t-str">"aerodrome.finance"</span>,
+  <span class="t-key">"liveRoot"</span>: <span class="t-str">"f0c532f3...a01d7ba4f"</span>,
+  <span class="t-key">"liveAssets"</span>: <span class="t-num">2</span>,
+  <span class="t-key">"verdict"</span>: <span class="t-warn">"UNPINNED"</span>,
+  <span class="t-key">"reason"</span>: <span class="t-str">"This maintainer has no live pin for this domain."</span>
+}<span class="caret" aria-hidden="true"></span></pre>
+      <figcaption>Real output, captured 18 Oct 2026. Checked from this repo with no pin published yet.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <main id="check">
-  <h1>FrontPin</h1>
-  <p class="lede">DNS hijacks and poisoned CDNs drain users while the contracts stay untouched. FrontPin checks that a dApp serves exactly the scripts its maintainer pinned on Arkiv, and shows any compromise beacon the maintainer has raised.</p>
 
   <form id="f">
     <label>Site URL or domain<input id="url" required placeholder="https://app.example.org"></label>
@@ -109,6 +136,14 @@
     return `<div class="card ${esc(r.verdict)}"><p class="verdict">${esc(r.verdict)}</p><p>${esc(r.reason)}</p>${safe}${changes}
       <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${link(r.pin || r.beacon)}</div>`
   }
+  document.querySelectorAll("[data-copy]").forEach((el) => {
+    el.addEventListener("click", async () => {
+      const hint = el.querySelector(".install-hint")
+      try { await navigator.clipboard.writeText(el.dataset.copy); hint.textContent = "Copied" }
+      catch { hint.textContent = "Select and copy" }
+      setTimeout(() => { hint.textContent = "Copy" }, 1800)
+    })
+  })
 </script>
 </body>
 </html>
