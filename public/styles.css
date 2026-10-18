@@ -185,3 +185,24 @@ a { color: inherit }
   .step-num { width: 52px; height: 52px; font-size: 18px }
   .cmd code { font-size: 13px }
 }
+
+/* Why Arkiv */
+.arkiv { padding: 96px 0; border-top: 1px solid var(--line) }
+.arkiv h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; max-width: 28ch }
+.arkiv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 40px }
+.arkiv-sub { margin-bottom: 8px; font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted) }
+.alts, .uses { list-style: none; margin: 0 0 28px; padding: 0; border-top: 1px solid var(--line) }
+.alts li, .uses li { padding: 18px 0; border-bottom: 1px solid var(--line) }
+.alts p, .uses p { margin: 6px 0 0; color: var(--muted) }
+.alt-name { font: 600 17px var(--mono); color: var(--text) }
+.alt-name::before { content: "\00D7"; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; background: var(--danger); color: var(--canvas); font: 600 16px/1 var(--sans) }
+.uses code::before { content: "\2713"; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; background: var(--verified); color: var(--canvas); font: 600 13px/1 var(--sans) }
+.uses code { font: 600 16px var(--mono); color: var(--verified) }
+.term-small { margin-bottom: 28px; box-shadow: none }
+.term-small pre { font-size: 13px }
+
+@media (max-width: 50rem) {
+  .arkiv { padding: 64px 0 }
+  .arkiv h2 { font-size: 28px }
+  .arkiv-grid { grid-template-columns: 1fr; gap: 24px }
+}

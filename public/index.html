@@ -149,6 +149,44 @@
     </ol>
   </div>
 </section>
+
+<section class="arkiv" id="why-arkiv">
+  <div class="wrap">
+    <p class="kicker">Why Arkiv</p>
+    <h2>A pin has to live somewhere the attacker can't reach.</h2>
+    <div class="arkiv-grid">
+      <div>
+        <h3 class="arkiv-sub">What breaks elsewhere</h3>
+        <ul class="alts">
+        <li><span class="alt-name">Postgres or your own API</span><p>Lives behind the same DNS and hosting the attacker just took over. If they own the site, they own the answer.</p></li>
+        <li><span class="alt-name">IPFS</span><p>Great at storing content, but it can't answer “the newest pin owned by key X for domain Y” without something else doing the indexing.</p></li>
+        <li><span class="alt-name">A subgraph</span><p>Needs a contract, an indexer and someone to keep both running before you can ask a single question.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="arkiv-sub">What Arkiv gives us</h3>
+        <ul class="uses">
+          <li><code>ownedBy(maintainer)</code><p>Ownership is a query filter, so the checker only ever reads what your key wrote.</p></li>
+          <li><code>app, kind, domain</code><p>Indexed attributes find the right pin in one call, in about half a second on testnet.</p></li>
+          <li><code>expires: 30 days</code><p>Expiry is built in. A pin nobody renews lapses, so an abandoned site stops reading as verified.</p></li>
+        </ul>
+        <figure class="term term-small" aria-label="The query FrontPin runs">
+          <div class="term-bar"><span></span><span></span><span></span><b>lib/arkiv.js</b></div>
+<pre>client.<span class="t-key">select</span>(<span class="t-str">"*"</span>)
+  .<span class="t-key">where</span>(
+    eq(<span class="t-str">"app"</span>, <span class="t-str">"frontpin"</span>),
+    eq(<span class="t-str">"kind"</span>, <span class="t-str">"pin"</span>),
+    eq(<span class="t-str">"domain"</span>, domain),
+  )
+  .<span class="t-key">ownedBy</span>(maintainer)
+  .<span class="t-key">limit</span>(<span class="t-num">50</span>)
+  .<span class="t-key">fetch</span>()</pre>
+        </figure>
+        <a class="btn btn-primary" href="https://github.com/mystiquemide/arkiv/blob/main/arkiv/schema.md" target="_blank" rel="noopener">Read the schema</a>
+      </div>
+    </div>
+  </div>
+</section>
 <script>
   const MAINTAINER = "0xB43dd9770030509163bDC96bAC88e144309ADf9c"
   const $ = (id) => document.getElementById(id)
