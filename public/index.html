@@ -53,7 +53,114 @@
     </figure>
   </div>
 </section>
+
+<section class="checker" id="check">
+  <div class="wrap checker-grid">
+    <div class="checker-intro">
+      <p class="kicker">The checker</p>
+      <h2>Paste a site. Get a straight answer.</h2>
+      <p class="muted">FrontPin downloads the page the way your browser does, hashes every script it loads, and compares the result to the newest pin the maintainer wrote on Arkiv. Nothing is cached, so you see what the site is serving right now.</p>
+      <ul class="legend">
+        <li><span class="stamp-mini s-verified">VERIFIED</span>Every script matches the pin.</li>
+        <li><span class="stamp-mini s-mismatch">MISMATCH</span>Scripts changed since the pin. Don't sign.</li>
+        <li><span class="stamp-mini s-compromised">COMPROMISED</span>The team raised a beacon. Go to their safe URL.</li>
+        <li><span class="stamp-mini s-unpinned">UNPINNED</span>This maintainer hasn't pinned the site.</li>
+      </ul>
+    </div>
+
+    <div class="checker-panel">
+      <form id="check-form" novalidate>
+        <label for="url">Site URL or domain</label>
+        <input id="url" name="url" required autocomplete="url" inputmode="url" placeholder="app.example.org">
+        <label for="maintainer">Maintainer address</label>
+        <input id="maintainer" name="maintainer" required spellcheck="false" autocomplete="off" placeholder="0x followed by 40 hex characters">
+        <button class="btn btn-primary btn-block" id="check-go" type="submit">Check this site</button>
+        <div class="try">
+          <span>Try a test target:</span>
+          <button class="btn btn-chip" type="button" data-target="/demo/">Untouched demo</button>
+          <button class="btn btn-chip" type="button" data-target="/demo/hijacked.html">Hijacked demo</button>
+        </div>
+      </form>
+      <div class="result" id="result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
 <script>
+  const MAINTAINER = "0xB43dd9770030509163bDC96bAC88e144309ADf9c"
+  const $ = (id) => document.getElementById(id)
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+  const short = (h) => (h && h.length > 20 ? `${h.slice(0, 10)}...${h.slice(-8)}` : h)
+
+  const COPY = {
+    VERIFIED: { title: "Looks like the real thing", tone: "s-verified" },
+    MISMATCH: { title: "This isn't what they shipped", tone: "s-mismatch" },
+    COMPROMISED: { title: "The team says stay away", tone: "s-compromised" },
+    UNPINNED: { title: "Nothing to compare against", tone: "s-unpinned" },
+  }
+
+  document.querySelectorAll("[data-target]").forEach((b) => {
+    b.addEventListener("click", () => {
+      $("url").value = new URL(b.dataset.target, location.origin).href
+      $("maintainer").value = MAINTAINER
+      $("check-form").requestSubmit()
+    })
+  })
+
+  $("check-form").addEventListener("submit", async (e) => {
+    e.preventDefault()
+    const url = $("url").value.trim()
+    const maintainer = $("maintainer").value.trim()
+    if (!url) return showError("Add the site you want to check.")
+    if (!/^0x[0-9a-fA-F]{40}$/.test(maintainer)) return showError("The maintainer address should be 0x followed by 40 hex characters.")
+
+    const go = $("check-go")
+    go.disabled = true
+    go.textContent = "Checking..."
+    $("result").innerHTML = `<div class="loading"><span class="spin" aria-hidden="true"></span><p>Downloading the page and hashing every script it serves, then asking Arkiv for the maintainer's newest pin.</p></div>`
+    try {
+      const res = await fetch(`/api/check?${new URLSearchParams({ url, maintainer })}`)
+      const data = await res.json()
+      if (data.error) throw new Error(data.error)
+      $("result").innerHTML = render(data)
+    } catch (err) {
+      showError(err.message === "Failed to fetch" ? "Couldn't reach the checker. Check your connection and try again." : err.message)
+    } finally {
+      go.disabled = false
+      go.textContent = "Check this site"
+    }
+  })
+
+  function showError(message) {
+    $("result").innerHTML = `<div class="error" role="alert"><strong>Couldn't check that.</strong> ${esc(message)}</div>`
+  }
+
+  function render(r) {
+    const c = COPY[r.verdict]
+    const facts = [["Site", r.domain], ["Maintainer", short(r.maintainer)], ["Scripts served", r.liveAssets], ["Live fingerprint", short(r.liveRoot)]]
+    if (r.pin) facts.push(["Pinned fingerprint", short(r.pin.root)], ["Pin version", r.pin.version], ["Pin expires at block", r.pin.expiresAtBlock])
+
+    let body = ""
+    if (r.verdict === "MISMATCH" && r.changes?.length) {
+      body = `<ul class="changes">${r.changes.map((x) => `<li><span class="chg chg-${esc(x.change)}">${esc(x.change)}</span><code>${esc(x.id)}</code></li>`).join("")}</ul>`
+    }
+    if (r.verdict === "COMPROMISED" && r.safeUrl) {
+      body = `<a class="btn btn-danger" href="${esc(r.safeUrl)}" rel="noopener">Go to the safe URL</a>`
+    }
+    if (r.verdict === "UNPINNED") {
+      body = `<p class="hint">If you run this site, publish a pin with <code>npm run pin -- ${esc(r.domain)}</code>.</p>`
+    }
+    const entity = r.pin || r.beacon
+    const link = entity ? `<a class="btn btn-secondary" href="${esc(entity.explorer)}" target="_blank" rel="noopener">See the entity on Arkiv</a>` : ""
+
+    return `<article class="verdict ${c.tone}">
+      <span class="stamp">${esc(r.verdict)}</span>
+      <h3>${esc(c.title)}</h3>
+      <p>${esc(r.reason)}</p>
+      ${body}
+      <dl>${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      ${link}
+    </article>`
+  }
   document.querySelectorAll("[data-copy]").forEach((el) => {
     el.addEventListener("click", async () => {
       const hint = el.querySelector(".install-hint")
