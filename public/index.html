@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FrontPin</title>
 <meta name="description" content="Check that a dApp serves the exact scripts its maintainer pinned on Arkiv.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Rubik:wght@400;500&display=swap">
+<link rel="stylesheet" href="/styles.css">
 <style>
-  :root { --bg:#0b0d10; --panel:#13161b; --line:#232832; --text:#e6e9ee; --muted:#8a93a3; --ok:#3ecf8e; --bad:#ff5c5c; --warn:#f5b84b; --accent:#7aa2ff; }
-  * { box-sizing:border-box }
-  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif }
+  /* Legacy checker styles, replaced in the checker step. */
+  main { --bg:#1a1a2e; --panel:#23233e; --ok:#7fdbca; --bad:#ff6b81; --warn:#ecc48d; --accent:#82aaff }
   main { max-width:760px; margin:0 auto; padding:48px 16px 64px }
   h1 { font-size:28px; margin:0 0 6px; letter-spacing:-.01em }
   .lede { color:var(--muted); margin:0 0 32px }
@@ -35,7 +38,18 @@
 </style>
 </head>
 <body>
-<main>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="FrontPin home"><span class="logo-mark" aria-hidden="true">F</span>FrontPin</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#why-arkiv">Why Arkiv</a>
+      <a href="https://github.com/mystiquemide/arkiv" rel="noopener">GitHub</a>
+    </nav>
+    <a class="btn btn-primary" href="#check">Check a site</a>
+  </div>
+</header>
+<main id="check">
   <h1>FrontPin</h1>
   <p class="lede">DNS hijacks and poisoned CDNs drain users while the contracts stay untouched. FrontPin checks that a dApp serves exactly the scripts its maintainer pinned on Arkiv, and shows any compromise beacon the maintainer has raised.</p>
 
