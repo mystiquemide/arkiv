@@ -206,3 +206,26 @@ a { color: inherit }
   .arkiv h2 { font-size: 28px }
   .arkiv-grid { grid-template-columns: 1fr; gap: 24px }
 }
+
+/* Limits */
+.limits { padding: 96px 0; border-top: 1px solid var(--line) }
+.limits h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px }
+.limit-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; border-top: 1px solid var(--line) }
+.limit-list li { padding: 24px 0; border-bottom: 1px solid var(--line) }
+.limit-list h3 { font-size: 18px; line-height: 1.3; color: var(--unpinned) }
+.limit-list p { margin: 8px 0 0; color: var(--muted) }
+
+/* Footer */
+.footer { padding: 48px 0 56px; border-top: 1px solid var(--line); background: var(--canvas) }
+.footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: flex-start }
+.footer-note { margin: 12px 0 0; max-width: 44ch; font-size: 14px; color: var(--muted) }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 15px }
+.footer-links a { color: var(--muted); text-decoration: none }
+.footer-links a:hover { color: var(--text); text-decoration: underline }
+
+@media (max-width: 50rem) {
+  .limits { padding: 64px 0 }
+  .limits h2 { font-size: 28px }
+  .limit-list { grid-template-columns: 1fr }
+  .footer-links { flex-direction: column; gap: 14px }
+}

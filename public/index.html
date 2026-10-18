@@ -187,6 +187,34 @@
     </div>
   </div>
 </section>
+
+<section class="limits" id="limits">
+  <div class="wrap">
+    <p class="kicker">Honest limits</p>
+    <h2>What FrontPin won't do for you.</h2>
+    <ul class="limit-list">
+      <li><h3>Pins see the future, not the past</h3><p>A pin catches anything that changes after it was published. If the build was already poisoned when you pinned it, the pin trusts the poison.</p></li>
+      <li><h3>Your key is the whole game</h3><p>Keep the pin key away from your DNS, CDN and deploy credentials. If one breach can reach both, FrontPin can't save you.</p></li>
+      <li><h3>You bring the maintainer address</h3><p>Today you paste the maintainer's address, the way a wallet would ship a list of known teams. Binding it to the domain through ENS or DNSSEC is next.</p></li>
+      <li><h3>Per-user bundles don't pin well</h3><p>Sites that serve different scripts per user or A/B bucket give a different fingerprint each time. FrontPin pins what the entry page loads.</p></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="/" aria-label="FrontPin home"><svg class="logo-mark" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#7fdbca" stroke-width="2.5" stroke-dasharray="3 2.2"/><circle cx="16" cy="16" r="8.5" fill="#7fdbca"/><path d="M12.3 16.2l2.6 2.6 5-5.3" fill="none" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>FrontPin</a>
+      <p class="footer-note">Open source under MIT. Pins and beacons live on Arkiv Tiramisu, chain 7738577.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="https://github.com/mystiquemide/arkiv" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/mystiquemide/arkiv/blob/main/arkiv/schema.md" target="_blank" rel="noopener">Schema</a>
+      <a href="https://github.com/mystiquemide/arkiv/blob/main/arkiv/friction.md" target="_blank" rel="noopener">Friction report</a>
+      <a href="https://tiramisu.explorer.arkiv.network/address/0xB43dd9770030509163bDC96bAC88e144309ADf9c" target="_blank" rel="noopener">Maintainer on explorer</a>
+    </nav>
+  </div>
+</footer>
 <script>
   const MAINTAINER = "0xB43dd9770030509163bDC96bAC88e144309ADf9c"
   const $ = (id) => document.getElementById(id)
