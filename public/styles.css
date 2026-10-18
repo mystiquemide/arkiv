@@ -143,3 +143,25 @@ a { color: inherit }
   .verdict dd { margin-bottom: 10px }
 }
 @media (prefers-reduced-motion: reduce) { .spin, .verdict .stamp { animation: none } }
+
+/* Why this exists */
+.why { padding: 96px 0; border-top: 1px solid var(--line) }
+.why h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px; max-width: 28ch }
+.why-lede { margin: 18px 0 40px; max-width: 60ch; font-size: 17px }
+.incidents { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+.incident { display: grid; grid-template-columns: 180px 1fr auto; gap: 32px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid var(--line) }
+.incident-num { font: 600 40px/1 var(--mono); letter-spacing: -1px; color: var(--danger) }
+.incident:nth-child(even) .incident-num { color: var(--unpinned) }
+.incident h3 { font-size: 18px; color: var(--text) }
+.incident-date { margin-left: 8px; font: 400 14px var(--sans); color: var(--muted) }
+.incident p { margin: 6px 0 0; max-width: 62ch; color: var(--muted) }
+.incident-src { font-size: 14px; color: var(--action); text-decoration: none; white-space: nowrap }
+.incident-src::after { content: " \2197" }
+.incident-src:hover { text-decoration: underline }
+
+@media (max-width: 50rem) {
+  .why { padding: 64px 0 }
+  .why h2 { font-size: 28px }
+  .incident { grid-template-columns: 1fr; gap: 8px; padding: 22px 0 }
+  .incident-num { font-size: 32px }
+}

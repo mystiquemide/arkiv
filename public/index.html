@@ -85,6 +85,36 @@
     </div>
   </div>
 </section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <p class="kicker">Why this exists</p>
+    <h2>The contracts were fine. The website wasn't.</h2>
+    <p class="muted why-lede">Each of these hit people who did everything right except trust the page in front of them. None needed a smart contract bug.</p>
+    <ol class="incidents">
+      <li class="incident">
+        <span class="incident-num">$1.5B</span>
+        <div class="incident-body"><h3>Bybit <span class="incident-date">Feb 2025</span></h3><p>Signers approved a transfer through a tampered Safe interface. The contracts did exactly what they were told.</p></div>
+        <a class="incident-src" href="https://blog.ipfs.tech/2025-could-ipfs-prevent-bybit-hack/" target="_blank" rel="noopener">IPFS blog</a>
+      </li>
+      <li class="incident">
+        <span class="incident-num">$570K</span>
+        <div class="incident-body"><h3>Curve Finance <span class="incident-date">Aug 2022</span></h3><p>The registrar was hijacked and curve.fi pointed at a clone that asked for approvals.</p></div>
+        <a class="incident-src" href="https://namefi.io/r/en/blog/the-curve-finance-dns-hijack" target="_blank" rel="noopener">Namefi</a>
+      </li>
+      <li class="incident">
+        <span class="incident-num">120+</span>
+        <div class="incident-body"><h3>Squarespace domains <span class="incident-date">Jul 2024</span></h3><p>A registrar migration left DeFi domains open to takeover. Compound and Celer were hit first.</p></div>
+        <a class="incident-src" href="https://cryptobriefing.com/defi-dns-attack-squarespace/" target="_blank" rel="noopener">Crypto Briefing</a>
+      </li>
+      <li class="incident">
+        <span class="incident-num">$700K+</span>
+        <div class="incident-body"><h3>Aerodrome and Velodrome <span class="incident-date">Nov 2025</span></h3><p>DNS records were rewritten. The teams had to post on X telling users to switch to an ENS mirror.</p></div>
+        <a class="incident-src" href="https://www.halborn.com/blog/post/explained-the-aerodrome-finance-hack-november-2025" target="_blank" rel="noopener">Halborn</a>
+      </li>
+    </ol>
+  </div>
+</section>
 <script>
   const MAINTAINER = "0xB43dd9770030509163bDC96bAC88e144309ADf9c"
   const $ = (id) => document.getElementById(id)
