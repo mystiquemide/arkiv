@@ -91,7 +91,7 @@ a { color: inherit }
 .checker { padding: 96px 0; border-top: 1px solid var(--line) }
 .checker-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start }
 .kicker { margin: 0 0 12px; font: 500 13px/1 var(--mono); color: var(--code); text-transform: uppercase; letter-spacing: 1.5px }
-.checker h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px }
+.checker h1, .checker h2 { font-size: 36px; line-height: 1.15; letter-spacing: -1px }
 .muted { color: var(--muted) }
 .checker-intro .muted { margin: 18px 0 28px; font-size: 17px }
 .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px }
@@ -109,7 +109,7 @@ a { color: inherit }
 .btn-block { justify-content: center; width: 100%; padding: 13px 16px; font-size: 16px }
 .btn:disabled { opacity: .7; cursor: wait; transform: none }
 .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--muted) }
-.btn-chip { background: var(--line); color: var(--text); padding: 7px 12px; font-size: 14px }
+.btn-chip { min-height: 36px; background: var(--line); color: var(--text); padding: 8px 14px; font-size: 14px }
 .btn-danger { background: var(--danger); color: var(--canvas) }
 
 .result:not(:empty) { margin-top: 24px }
@@ -136,7 +136,7 @@ a { color: inherit }
 @media (max-width: 50rem) {
   .checker { padding: 64px 0 }
   .checker-grid { grid-template-columns: 1fr; gap: 32px }
-  .checker h2 { font-size: 28px }
+  .checker h1, .checker h2 { font-size: 28px }
   .checker-panel { padding: 18px }
   .stamp-mini { width: 112px }
   .verdict dl { grid-template-columns: 1fr; gap: 2px }
@@ -236,4 +236,4 @@ a { color: inherit }
 .net-chip { padding: 3px 8px; border-radius: 4px; background: var(--verified); color: var(--canvas); font-weight: 500 }
 .app-nav .nav-links { margin-left: auto }
 .checker-app { display: block; border-top: 0; padding-top: 64px }
-@media (max-width: 50rem) { .net { margin-left: auto } .net { font-size: 0; gap: 0 } .net-chip { font-size: 12px } }
+@media (max-width: 50rem) { .net { margin-left: auto } .net-id { display: none } }

@@ -37,7 +37,7 @@ The full entity design is in [`arkiv/schema.md`](arkiv/schema.md), and the build
 ```bash
 npm install
 npm test                      # manifest hashing, diffing and URL guard
-npm run dev                   # checker UI and API on http://localhost:3000
+npm run dev                   # landing on http://localhost:3000, checker on /check
 ```
 
 Check a site from the CLI (read-only, no gas needed):
@@ -54,7 +54,9 @@ npm run pin -- https://app.example.org v1.4.0
 npm run beacon -- app.example.org compromised https://app.example.eth.limo "DNS hijacked, don't sign"
 ```
 
-The live app has two demo pages: `/demo/` is the authentic build and `/demo/hijacked.html` loads one extra injected script. Pin the first and check both.
+Pages: `/` explains the problem, `/check` is the checker, `/demo/` is an untouched test target and `/demo/hijacked.html` is the same page with one injected script. Pin the first and check both.
+
+Running locally, the checker refuses `localhost` targets like any public deployment would. Start with `ALLOW_PRIVATE_HOSTS=1 npm run dev` to check the local demo pages.
 
 ## Network
 
